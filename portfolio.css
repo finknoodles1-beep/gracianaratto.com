@@ -67,6 +67,8 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .card-art { display: grid; place-items: center; aspect-ratio: 1.9; background: var(--wash); overflow: hidden; }
 .card-art img { width: 50%; height: 70%; object-fit: contain; mix-blend-mode: multiply; }
 .card-art img.wide { width: 72%; }
+.card-art:has(img[src="media/logos/pssg.png"]) { background: var(--navy); }
+.card-art img[src="media/logos/pssg.png"] { mix-blend-mode: normal; }
 .image-filters { position: absolute; }
 .card-art img[src="media/logos/wiseacre-profile.jpg"] { filter: url("#wiseacre-wordmark"); mix-blend-mode: normal; }
 .card-body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; align-items: flex-start; gap: .65rem; }
@@ -93,10 +95,12 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .lede { font-size: 1.17rem; max-width: 65ch; margin: .9rem 0 2rem; }
 .subhead { margin: 2.2rem 0 .9rem; }
 .instagram-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.instagram-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem; margin-bottom: 2rem; }
+.instagram-intro .lede { margin: .55rem 0 0; }
 .instagram-card { display: grid; align-content: start; gap: .75rem; min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: .6rem; background: white; }
+.instagram-card h2 { font: 700 1.15rem/1.25 var(--sans); }
 .instagram-card iframe, .sample-embed iframe { display: block; width: 100%; height: clamp(420px, 68vw, 560px); border: 0; border-radius: .25rem; background: var(--wash); }
 .sample-embed .text-link { display: inline-block; margin-top: .65rem; }
-.highlight-source { margin-top: 1rem; }
 .deliverable-group { margin: 1.6rem 0 .85rem; }
 .sample-embed h4, .sample-carousel h4 { margin: 0; font-size: 1.15rem; }
 .sample-carousel { min-width: 0; }
@@ -110,12 +114,27 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .about-layout img { aspect-ratio: 1.2; object-fit: cover; object-position: 67% center; border-radius: .5rem; }
 .case-heading { margin-block: 1.6rem; }
 .case-heading .lede { margin-bottom: 0; }
+.case-heading .lede + .button { margin-top: 1rem; }
 .case-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2rem; margin-block: 1.5rem; }
 .case-detail { border-top: 1px solid var(--line); padding: 1.15rem 0; }
 .case-detail p { margin-top: .5rem; }
 .sample-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.sample-grid.wiseacre-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.photo-grid a { display: block; overflow: hidden; border-radius: .35rem; background: var(--wash); }
+.photo-grid img { aspect-ratio: 4 / 5; object-fit: cover; }
+[data-page="photography"] > .button { margin-top: 2rem; }
+.wiseacre-videos .sample { padding: clamp(.5rem, 2vw, 1.3rem); }
 .sample img { aspect-ratio: 1.8; object-fit: contain; background: var(--wash); margin-bottom: 1rem; border-radius: .25rem; }
 .sample img.still { object-fit: cover; }
+.post-panel { margin-top: .85rem; overflow: hidden; border: 1px solid var(--line); border-radius: .35rem; }
+.post-account { display: block; padding: .65rem .85rem; color: var(--ink); font-weight: 700; }
+.sample img.post-preview { display: block; aspect-ratio: 4 / 5; object-fit: contain; margin: 0; border-radius: 0; }
+.post-panel .slide-controls { margin: .75rem .85rem; }
+.slide-arrow { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: .35rem; background: white; color: var(--teal); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.slide-arrow:hover { background: var(--wash); }
+.post-caption { padding: .75rem .85rem; border-top: 1px solid var(--line); }
+.post-caption p:first-child { margin-top: 0; }
 .sample-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
 .sample-slides img { flex: 0 0 100%; height: auto; aspect-ratio: 4 / 5; scroll-snap-align: start; margin: 0; }
 .sample:has(.sample-link) { padding: 0; overflow: hidden; }

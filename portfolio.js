@@ -21,6 +21,7 @@ const projects = {
   },
   givva: {
     name: 'Givva', category: 'Content Strategy',
+    instagramAccount: 'givvaappofficial',
     image: 'givva.jpg', summary: 'Audience strategy, brand voice, and social content for a group-gifting app.',
     snapshot: 'Social media management for a group-gifting app, August–November 2026.',
     objective: 'Build a social presence and explain how group gifting works.',
@@ -29,7 +30,29 @@ const projects = {
     approach: 'I used audience research to turn common planning questions into carousels, Reels, and Stories. A repeatable set of formats gave the brand room to cover different occasions.',
     outcome: 'I designed 25 graphics and social formats per week. The content strategy supported growth in social media traffic.',
     reflection: 'I’d compare saves and shares on practical explainers with responses to content focused on the gifting experience.',
-    samples: [],
+    samples: [
+      ['One gift that lasts',
+        'Kids don’t need a ton of stuff for their birthday. What if everyone just contributed to one gift that actually lasts?\n#giftthefeeling #groupgifting #givva #giftsthatlast',
+        reel('DdnH8x-xxo-'), 'media/givva/one-gift-that-lasts.webp'],
+      ['The birthday party is over',
+        'The party was fun. Getting your kid to sit down and write a stack of thank-you notes? Less fun.\nWith Givva, they can send a photo or video thank-you to everyone who gave that still feels personal, without the stack of cards.\nWe’re in early access. Comment LINK and we’ll send you the details.\n#GiftTheFeeling #GroupGift #KidsBirthday #Givva',
+        instagramPost('DcusPPUlEip'), 'media/givva/planning-a-celebration.webp'],
+      ['Birthday gift post',
+        'Another toy? They probably have it.\nSomething different?\nWhich science kit will they actually use?\nThe problem is that you want to be generous, but all the guessing doesn’t feel like it.\nWhen a host shares a Givva gift fund, you can pitch in toward something the birthday kid actually wants and add a message they’ll keep.\nThoughtful, without the detective work.\nGot a birthday coming up? Comment LINK and we’ll DM you to learn more about Givva.\n#givva #kidsbirthdaygift #giftthefeeling',
+        instagramPost('Dek0jB7OdYI'), 'media/givva/birthday-gift-post.webp'],
+      ['Invitation to try Givva',
+        'We’re looking for people planning real celebrations to try Givva.\nTell us what works, what doesn’t, and what’s missing.\nYour feedback will help shape what we build next.\nComment LINK to get started.\n#giftthefeeling #groupgifting #givva',
+        reel('Dcb8IW7ym-6'), 'media/givva/early-access.webp'],
+      ['Kids get a lot on their birthdays',
+        'Birthdays can be a natural moment to talk about generosity. Supporting a cause adds a small, meaningful element to the celebration.\n#Givva #GroupGift #thoughtfulgifts',
+        instagramPost('DcT6HutGiAp'), null, ['kids-get-a-lot', 4, 'givva']],
+      ['What do you get for the kid who has everything?',
+        'What do you get for the kid who already has everything?\nWorth considering: one gift, with everyone pitching in.\nKnow someone planning a birthday? Send this their way.\n#KidsBirthdays #BirthdayGiftIdeas #ParentingLife #ThoughtfulGifting #giftthefeeling',
+        instagramPost('DcPLZIkEhK1'), null, ['the-kid-who-has-everything', 3, 'givva']],
+      ['The awkward gift question',
+        'There’s a surprising amount of invisible work behind the question, “What should we get them?”\nYou don’t want to stop people from celebrating your kid. You just don’t want more stuff.\nThat awkward in-between is a big part of why we created Givva.\nWe’re inviting parents with a child’s birthday coming up to try it for their celebration, then tell us honestly: what felt easy, what didn’t and what you’d change.\nIf that sounds like you, early access is open through the link in our bio.',
+        instagramPost('DcFMTFEmnqp'), null, ['the-awkward-gift-question', 5, 'givva']],
+    ],
   },
   'mustang-media-fest': {
     name: 'Mustang Media Fest', category: 'Event Marketing',
@@ -106,7 +129,29 @@ const projects = {
     image: 'media/logos/wiseacre-profile.jpg',
     summary: 'Behind-the-scenes content from a photo shoot.',
     highlight: '18104319611452278',
-    samples: [['The moment vs. the shoot', 'A look at how the final images came together.', instagramPost('DgLZK0bxfrk')]],
+    highlightPosts: [],
+    samples: [
+      ['Behind the scenes at PSSG', 'A look at a skincare content shoot with Wiseacre.', instagramPost('DgLVusVROGC')],
+      ['The moment vs. the shoot', 'A look at how the final images came together.', instagramPost('DgLZK0bxfrk')],
+    ],
+  },
+  pssg: {
+    name: 'Plastic Surgery Specialty Group', category: 'Social Content',
+    image: 'media/logos/pssg.png',
+    summary: 'Short-form videos for PSSG’s skincare, wellness, and seasonal campaigns.',
+    instagramAccount: 'pssmarin',
+    samples: [
+      ['All we want for Christmas', 'A holiday Reel inviting clients to visit PSSG before the break.', reel('DgJYy9sBRVx'), 'media/pssg/DgJYy9sBRVx.webp'],
+      ['Patient Appreciation Week countdown', 'A campaign Reel counting down the final three days.', reel('DeMl-SOhwtR'), 'media/pssg/DeMl-SOhwtR.webp'],
+      ['A little time at PSSG', 'A short video for the dermal filler campaign.', reel('DeJ_UjnuELU'), 'media/pssg/DeJ_UjnuELU.webp'],
+      ['Come for the consultation', 'A lighthearted Reel with Dr. H during the VIP Patient Preview.', reel('Dd-DJE5PaWi'), 'media/pssg/Dd-DJE5PaWi.webp'],
+      ['A pep talk for the treatment machines', 'A behind-the-scenes Reel from the first day of the VIP Patient Preview.', reel('Dd2n6qGMAbz'), 'media/pssg/Dd2n6qGMAbz.webp'],
+      ['You deserve it', 'A Reel promoting VIP Preview consultations.', reel('Ddg21tExmc3'), 'media/pssg/Ddg21tExmc3.webp'],
+      ['Meet Angel', 'An introduction to Angel, PSSG’s EMSCULPT representative.', reel('DdcR3pER3I3'), 'media/pssg/DdcR3pER3I3.webp'],
+      ['Patient Appreciation Week is back', 'A Reel announcing Patient Appreciation Week and the VIP Preview.', reel('DdW4gQ1hFym'), 'media/pssg/DdW4gQ1hFym.webp'],
+      ['Dr. H’s gym time', 'A playful look inside the EMSCULPT room.', reel('DdC0TwRzgJo'), 'media/pssg/DdC0TwRzgJo.webp'],
+      ['Laser season is here', 'A rainy-day Reel introducing PSSG’s seasonal skincare campaign.', reel('Dc1zZ28yhFM'), 'media/pssg/Dc1zZ28yhFM.webp'],
+    ],
   },
   moonstruck: {
     name: 'Moonstruck', category: 'Social Content',
@@ -133,18 +178,32 @@ function projectCard(slug, project) {
     '</h3><p>' + project.summary + '</p><span class="text-link">' + (slug === 'photography' ? 'View Photography' : 'View Project') + '</span></div></a>';
 }
 
-const clientSlugs = ['hayes-valley', 'givva', 'social-klub', 'mbs-salon', 'ap-luxe', 'belle-marin', 'wiseacre', 'moonstruck'];
+const clientSlugs = [
+  ...['hayes-valley', 'mbs-salon', 'ap-luxe', 'belle-marin', 'wiseacre', 'pssg', 'moonstruck']
+    .sort((first, second) => projects[second].samples.length - projects[first].samples.length),
+  'social-klub',
+  'givva',
+];
 for (const row of document.querySelectorAll('[data-cards]')) {
-  const slugs = row.dataset.cards === 'featured' ? ['hayes-valley', 'givva', 'mustang-media-fest'] : clientSlugs;
   row.innerHTML = row.dataset.cards === 'other'
     ? projectCard('mustang-media-fest', projects['mustang-media-fest']) + projectCard('photography', {
       name: 'Photography', category: 'Visual Storytelling', summary: 'Graduation portraits and architectural details from Spain.',
     })
-    : slugs.map(slug => projectCard(slug, projects[slug])).join('');
+    : clientSlugs.map(slug => projectCard(slug, projects[slug])).join('');
 }
 
 const casePage = document.querySelector('#case');
+function instagramCard(account, name, url, caption, media, carousel = false) {
+  const linkLabel = url.includes('/reel/') ? 'Watch Reel on Instagram' : 'View post on Instagram';
+  return '<article class="sample sample-post' + (carousel ? ' sample-carousel' : '') + '"><h3>' + name + '</h3>' +
+    '<div class="post-panel"><a class="post-account" href="https://www.instagram.com/' + account + '/" target="_blank" rel="noopener">@' + account + '</a>' +
+    media + '<div class="post-caption">' + caption +
+    '<a class="text-link" href="' + url + '" target="_blank" rel="noopener" aria-label="' + linkLabel + ' — ' + name + '">' +
+    linkLabel + '</a></div></div></article>';
+}
 function renderCase(project) {
+  const isSocialKlub = project === projects['social-klub'];
+  const belongsToHighlight = url => project.highlight && (!project.highlightPosts || project.highlightPosts.includes(url));
   const fields = [
     ['Project snapshot', 'snapshot'], ['Objective', 'objective'], ['Audience', 'audience'],
     ['My role', 'role'], ['Approach', 'approach'], ['Results', 'outcome'], ['Reflection', 'reflection'],
@@ -152,22 +211,33 @@ function renderCase(project) {
   const details = fields.filter(([, key]) => project[key]).map(([title, key]) =>
     '<div class="case-detail"><h3>' + title + '</h3><p>' + project[key] + '</p></div>').join('');
   const samples = project.samples.map(([name, summary, url, still, slides]) => {
+    const caption = summary ? summary.split('\n').map(paragraph => '<p>' + paragraph + '</p>').join('') : '';
     if (slides) {
-      const [filename, count] = slides;
+      const [filename, count, folder = 'social-klub'] = slides;
       const images = Array.from({length: count}, (_, index) =>
-        '<img src="media/social-klub/' + filename + '-' + (index + 1) +
+        '<img src="media/' + folder + '/' + filename + '-' + (index + 1) +
         '.webp" alt="' + name + ', slide ' + (index + 1) + ' of ' + count + '" loading="lazy">').join('');
-      return '<article class="sample sample-carousel"><h4>' + name + '</h4><p>' + summary + '</p>' +
+      const media =
         '<div class="sample-slides" tabindex="0" role="group" aria-label="' + name + ' slides">' + images + '</div>' +
-        '<div class="slide-controls"><button class="button quiet" type="button" data-slide-step="-1">Previous</button>' +
-        '<button class="button quiet" type="button" data-slide-step="1">Next</button></div></article>';
+        '<div class="slide-controls">' +
+        (url
+          ? '<button class="slide-arrow" type="button" data-slide-step="-1" aria-label="Previous slide"><span aria-hidden="true">‹</span></button>' +
+            '<button class="slide-arrow" type="button" data-slide-step="1" aria-label="Next slide"><span aria-hidden="true">›</span></button>'
+          : '<button class="button quiet" type="button" data-slide-step="-1">Previous</button>' +
+            '<button class="button quiet" type="button" data-slide-step="1">Next</button>') + '</div>';
+      return url ? instagramCard(project.instagramAccount, name, url, caption, media, true)
+        : '<article class="sample sample-carousel"><h4>' + name + '</h4>' + caption + media + '</article>';
     }
     const isInstagram = url?.startsWith('https://www.instagram.com/');
     const isDrive = url?.startsWith('https://drive.google.com/file/d/');
+    if (isInstagram && project.instagramAccount) {
+      const preview = still ? '<img class="post-preview" src="' + still + '" alt="" loading="lazy">' : '';
+      return instagramCard(project.instagramAccount, name, url, caption, preview);
+    }
     if (isInstagram || isDrive) {
       const source = isInstagram ? url + 'embed/' : url.replace(/\/view$/, '/preview');
       const label = isInstagram ? 'Open on Instagram' : 'Watch on Google Drive';
-      const heading = project === projects['social-klub'] && !project.highlightPosts.includes(url) ? 'h4' : 'h3';
+      const heading = isSocialKlub || belongsToHighlight(url) ? 'h4' : 'h3';
       return '<article class="sample sample-embed"><' + heading + '>' + name + '</' + heading + '>' +
         (summary ? '<p>' + summary + '</p>' : '') + '<iframe title="' + name + '" src="' + source + '" loading="lazy" allowfullscreen></iframe>' +
         '<a class="text-link" href="' + url + '" target="_blank" rel="noopener">' + label + '</a></article>';
@@ -179,23 +249,27 @@ function renderCase(project) {
       ? '<a class="sample-link" href="' + url + '" target="_blank" rel="noopener">' + body + '<span class="text-link">Watch the video</span></a>'
       : body) + '</article>';
   });
-  const highlightSamples = project.highlight
-    ? samples.filter((_, index) => !project.highlightPosts || project.highlightPosts.includes(project.samples[index][2]))
-    : [];
+  const highlightSamples = samples.filter((_, index) => belongsToHighlight(project.samples[index][2]));
   const otherSamples = samples.filter(sample => !highlightSamples.includes(sample));
-  const deliverables = project === projects['social-klub']
+  const deliverables = isSocialKlub
     ? '<h3 class="deliverable-group">Videos</h3><div class="sample-grid">' + otherSamples[0] + '</div>' +
       '<h3 class="deliverable-group">Instagram posts &amp; Stories</h3><div class="sample-grid">' + otherSamples.slice(1).join('') + '</div>'
-    : '<div class="sample-grid">' + otherSamples.join('') + '</div>';
-  const highlights = project.highlight
-    ? '<h2 class="subhead">Instagram Highlights</h2><div class="sample-grid">' + highlightSamples.join('') + '</div>' +
-      '<p class="highlight-source"><a class="button quiet" href="https://www.instagram.com/stories/highlights/' +
-      project.highlight + '/" target="_blank" rel="noopener">View ' + project.name + ' Highlight</a></p>'
+    : '<div class="sample-grid' + (project === projects.wiseacre ? ' wiseacre-videos' : '') + '">' + otherSamples.join('') + '</div>';
+  const highlightLink = project.highlight
+    ? '<a class="button quiet" href="https://www.instagram.com/stories/highlights/' +
+      project.highlight + '/" target="_blank" rel="noopener">View ' + project.name + ' Highlight</a>'
     : '';
-  casePage.innerHTML = '<a class="text-link" href="#portfolio">Back to Portfolio</a><div class="case-heading"><p class="kicker">' +
+  const highlights = highlightSamples.length
+    ? '<h3 class="deliverable-group">Instagram Highlights</h3><div class="sample-grid">' + highlightSamples.join('') + '</div>'
+    : '';
+  const otherDeliverables = otherSamples.length ? deliverables : '';
+  const deliverablesSection = samples.length
+    ? '<h2 class="subhead">Deliverables</h2>' + (isSocialKlub ? highlights + otherDeliverables : otherDeliverables + highlights)
+    : '';
+  casePage.innerHTML = '<a class="text-link" href="#featured-work">Back to Featured Work</a><div class="case-heading"><p class="kicker">' +
     project.category + '</p><h1>' + project.name + '</h1><p class="lede">' + project.summary +
-    '</p></div>' + (details ? '<div class="case-details">' + details + '</div>' : '') +
-    (otherSamples.length ? '<h2 class="subhead">Deliverables</h2>' + deliverables : '') + highlights;
+    '</p>' + highlightLink + '</div>' + (details ? '<div class="case-details">' + details + '</div>' : '') +
+    deliverablesSection;
 }
 
 const main = document.querySelector('main');
@@ -208,7 +282,7 @@ casePage.addEventListener('click', event => {
   const slides = button.closest('.sample-carousel').querySelector('.sample-slides');
   slides.scrollBy({left: Number(button.dataset.slideStep) * slides.clientWidth, behavior: motion.matches ? 'instant' : 'smooth'});
 });
-const aliases = { projects: 'portfolio', 'social-media': 'portfolio', 'mustang-media-fest': 'work/mustang-media-fest', 'work/hm-clinical-skin': 'work/hayes-valley' };
+const aliases = { portfolio: 'featured-work', projects: 'featured-work', 'social-media': 'featured-work', 'mustang-media-fest': 'work/mustang-media-fest', 'work/hm-clinical-skin': 'work/hayes-valley' };
 function showPage(navigate) {
   const hash = location.hash.slice(1);
   if (hash === 'content') return;
@@ -223,9 +297,9 @@ function showPage(navigate) {
     active.classList.remove('page-enter');
     requestAnimationFrame(() => active.classList.add('page-enter'));
   }
-  const nav = anchor === 'contact' ? 'contact' : ['case','photography'].includes(active.dataset.page) ? 'portfolio' : active.dataset.page;
+  const nav = anchor || active.dataset.page;
   for (const link of document.querySelectorAll('[data-nav]')) {
-    if (link.dataset.nav === nav) link.setAttribute('aria-current', anchor === 'contact' ? 'location' : 'page');
+    if (link.dataset.nav === nav) link.setAttribute('aria-current', anchor ? 'location' : 'page');
     else link.removeAttribute('aria-current');
   }
   menu.setAttribute('aria-expanded', 'false');
