@@ -8,16 +8,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="portfolio.css">
-<script src="portfolio.js" defer></script>
+<link rel="stylesheet" href="portfolio.css?v=8">
+<script src="portfolio.js?v=18" defer></script>
 </head>
 <body>
+<svg class="image-filters" width="0" height="0" aria-hidden="true">
+  <defs>
+    <filter id="wiseacre-wordmark" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 .055
+        0 0 0 0 .125
+        0 0 0 0 .020
+        .45 .95 .15 0 -.25"/>
+    </filter>
+  </defs>
+</svg>
 <a href="#content" class="skip">Skip to content</a>
 <header class="header"><div class="wrap nav-wrap">
 <a class="wordmark" href="#home">Graciana Ratto</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
 <nav id="navigation" aria-label="Main navigation">
-<a href="#home" data-nav="home">Home</a><a href="#portfolio" data-nav="portfolio">Portfolio</a><a href="#writing" data-nav="writing">Writing</a><a href="#about" data-nav="about">About</a><a href="Graciana_Ratto_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="#contact" data-nav="contact">Contact</a>
+<a href="#home" data-nav="home">Home</a><a href="#portfolio" data-nav="portfolio">Portfolio</a><a href="#instagram" data-nav="instagram">Instagram</a><a href="#writing" data-nav="writing">Writing</a><a href="#about" data-nav="about">About</a><a href="Graciana_Ratto_Resume.pdf?v=2" target="_blank" rel="noopener">Résumé</a><a href="#contact" data-nav="contact">Contact</a>
 </nav></div></header>
 
 <main id="content" tabindex="-1">
@@ -27,7 +38,7 @@
 <p class="kicker">Marketing · PR · Storytelling</p>
 <h1>Hi, I’m<br>Graciana Ratto.</h1>
 <p class="intro">I’m a Bay Area–based marketing and PR professional specializing in social media, content creation, and brand storytelling.</p>
-<div class="actions"><a class="button primary" href="#featured-work">View My Work</a><a class="button outline" href="Graciana_Ratto_Resume.pdf" target="_blank" rel="noopener">Download Résumé</a></div>
+<div class="actions"><a class="button primary" href="#featured-work">View My Work</a><a class="button outline" href="Graciana_Ratto_Resume.pdf?v=2" target="_blank" rel="noopener">View Résumé</a></div>
 </div>
 <figure class="portrait"><img src="portrait.jpg" width="1280" height="1450" alt="Graciana Ratto outdoors"></figure>
 </div></section>
@@ -44,10 +55,57 @@
 
 <section data-page="portfolio" class="wrap section interior" hidden>
 <p class="kicker">Selected work</p><h1>Portfolio</h1>
-<p class="lede">Case studies in social strategy, short-form production, and event marketing.</p>
-<div class="cards" data-cards="featured"></div>
-<h2 class="subhead">More work</h2>
-<div class="cards secondary" data-cards="secondary"></div>
+<p class="lede">Client work in social strategy, short-form video, and brand storytelling.</p>
+<div class="cards" data-cards="clients"></div>
+<h2 class="subhead">Events &amp; Photography</h2>
+<div class="cards" data-cards="other"></div>
+</section>
+
+<section data-page="instagram" class="wrap section interior" hidden>
+<h1>Instagram</h1>
+<p class="lede"><a class="text-link" href="https://www.instagram.com/gracianaratto.media/" target="_blank" rel="noopener">@gracianaratto.media</a></p>
+<div class="instagram-grid">
+<article class="instagram-card">
+    <h3>July 2026 carousel</h3>
+    <iframe title="July 2026 carousel on Instagram" src="https://www.instagram.com/p/DbEWoX4kXlh/embed/" loading="lazy" allowfullscreen></iframe>
+    <a class="text-link" href="https://www.instagram.com/p/DbEWoX4kXlh/" target="_blank" rel="noopener">Open on Instagram</a>
+  </article>
+<article class="instagram-card">
+    <h3>June 2025 carousel</h3>
+    <iframe title="June 2025 carousel on Instagram" src="https://www.instagram.com/p/DLbiHUqxRwn/embed/" loading="lazy" allowfullscreen></iframe>
+    <a class="text-link" href="https://www.instagram.com/p/DLbiHUqxRwn/" target="_blank" rel="noopener">Open on Instagram</a>
+  </article>
+<article class="instagram-card">
+    <h3>June 2025 carousel</h3>
+    <iframe title="June 2025 carousel on Instagram" src="https://www.instagram.com/p/DLbgfmlRtuc/embed/" loading="lazy" allowfullscreen></iframe>
+    <a class="text-link" href="https://www.instagram.com/p/DLbgfmlRtuc/" target="_blank" rel="noopener">Open on Instagram</a>
+  </article>
+<article class="instagram-card">
+    <h3>June 2025 carousel</h3>
+    <iframe title="June 2025 carousel on Instagram" src="https://www.instagram.com/p/DLa8YBJhDkD/embed/" loading="lazy" allowfullscreen></iframe>
+    <a class="text-link" href="https://www.instagram.com/p/DLa8YBJhDkD/" target="_blank" rel="noopener">Open on Instagram</a>
+  </article>
+<article class="instagram-card">
+    <h3>June 2025 carousel</h3>
+    <iframe title="June 2025 carousel on Instagram" src="https://www.instagram.com/p/DLa76kzhdrq/embed/" loading="lazy" allowfullscreen></iframe>
+    <a class="text-link" href="https://www.instagram.com/p/DLa76kzhdrq/" target="_blank" rel="noopener">Open on Instagram</a>
+  </article>
+<article class="instagram-card">
+    <h3>June 2025 carousel</h3>
+    <iframe title="June 2025 carousel on Instagram" src="https://www.instagram.com/p/DLa6HviBg6_/embed/" loading="lazy" allowfullscreen></iframe>
+    <a class="text-link" href="https://www.instagram.com/p/DLa6HviBg6_/" target="_blank" rel="noopener">Open on Instagram</a>
+  </article>
+<article class="instagram-card">
+    <h3>June 2025 carousel</h3>
+    <iframe title="June 2025 carousel on Instagram" src="https://www.instagram.com/p/DLa5OpyBX7a/embed/" loading="lazy" allowfullscreen></iframe>
+    <a class="text-link" href="https://www.instagram.com/p/DLa5OpyBX7a/" target="_blank" rel="noopener">Open on Instagram</a>
+  </article>
+<article class="instagram-card">
+    <h3>June 2025 carousel</h3>
+    <iframe title="June 2025 carousel on Instagram" src="https://www.instagram.com/p/DLa3ssVBkFe/embed/" loading="lazy" allowfullscreen></iframe>
+    <a class="text-link" href="https://www.instagram.com/p/DLa3ssVBkFe/" target="_blank" rel="noopener">Open on Instagram</a>
+  </article>
+  </div>
 </section>
 
 <section data-page="writing" class="wrap section interior" hidden>
@@ -83,7 +141,7 @@
 
 <section class="contact" id="contact"><div class="wrap section">
 <h2>Let’s connect.</h2><p>I’m currently exploring opportunities in marketing, communications, social media, and editorial content.</p>
-<div class="actions"><a class="button dark" href="mailto:gracianaratto9@gmail.com">Email Me</a><a class="button quiet" href="https://www.linkedin.com/in/graciana-ratto-a78724268/" target="_blank" rel="noopener">LinkedIn</a><a class="button quiet" href="Graciana_Ratto_Resume.pdf" target="_blank" rel="noopener">Download Résumé</a></div>
+<div class="actions"><a class="button dark" href="mailto:gracianaratto9@gmail.com">Email Me</a><a class="button quiet" href="https://www.linkedin.com/in/graciana-ratto-a78724268/" target="_blank" rel="noopener">LinkedIn</a><a class="button quiet" href="Graciana_Ratto_Resume.pdf?v=2" target="_blank" rel="noopener">View Résumé</a></div>
 </div></section>
 </main>
 
