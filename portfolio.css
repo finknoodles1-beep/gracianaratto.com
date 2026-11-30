@@ -67,6 +67,9 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .card-art { display: grid; place-items: center; aspect-ratio: 1.9; background: var(--wash); overflow: hidden; }
 .card-art img { width: 50%; height: 70%; object-fit: contain; mix-blend-mode: multiply; }
 .card-art img.wide { width: 72%; }
+.photography-wordmark { display: grid; gap: .4rem; text-align: center; color: var(--navy); }
+.photography-wordmark span { font: italic 400 clamp(2rem, 5vw, 3rem)/.95 var(--serif); }
+.photography-wordmark small { font: 600 .68rem/1 var(--sans); text-transform: uppercase; letter-spacing: .24em; }
 .card-art:has(img[src="media/logos/pssg.png"]) { background: var(--navy); }
 .card-art img[src="media/logos/pssg.png"] { mix-blend-mode: normal; }
 .image-filters { position: absolute; }

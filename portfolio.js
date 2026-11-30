@@ -171,7 +171,7 @@ function projectCard(slug, project) {
   const href = slug === 'photography' ? '#photography' : '#work/' + slug;
   const art = project.image
     ? '<img src="' + project.image + '" alt="" loading="lazy"' + (project.wide ? ' class="wide"' : '') + '>'
-    : '';
+    : '<span class="photography-wordmark"><span>Graciana Ratto</span><small>Photography</small></span>';
   return '<a class="card" href="' + href + '">' +
     (art ? '<div class="card-art" aria-hidden="true">' + art + '</div>' : '') +
     '<div class="card-body"><p class="kicker">' + project.category + '</p><h3>' + project.name +
