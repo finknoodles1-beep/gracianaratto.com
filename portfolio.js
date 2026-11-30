@@ -167,7 +167,7 @@ const projects = {
   },
 };
 
-function projectCard(slug, project) {
+function projectCard(slug, project, featured = false) {
   const href = slug === 'photography' ? '#photography' : '#work/' + slug;
   const art = project.image
     ? '<img src="' + project.image + '" alt="" loading="lazy"' + (project.wide ? ' class="wide"' : '') + '>'
@@ -175,21 +175,24 @@ function projectCard(slug, project) {
   return '<a class="card" href="' + href + '">' +
     (art ? '<div class="card-art" aria-hidden="true">' + art + '</div>' : '') +
     '<div class="card-body"><p class="kicker">' + project.category + '</p><h3>' + project.name +
-    '</h3><p>' + project.summary + '</p><span class="text-link">' + (slug === 'photography' ? 'View Photography' : 'View Project') + '</span></div></a>';
+    '</h3><p>' + project.summary + '</p><span class="text-link">' +
+    (slug === 'photography' ? 'View Photography' : featured ? 'View Case Study' : 'View Project') + '</span></div></a>';
 }
 
+const featuredSlugs = ['hayes-valley', 'givva', 'mustang-media-fest'];
 const clientSlugs = [
-  ...['hayes-valley', 'mbs-salon', 'ap-luxe', 'belle-marin', 'wiseacre', 'pssg', 'moonstruck']
+  ...['mbs-salon', 'ap-luxe', 'belle-marin', 'wiseacre', 'pssg', 'moonstruck']
     .sort((first, second) => projects[second].samples.length - projects[first].samples.length),
   'social-klub',
-  'givva',
 ];
 for (const row of document.querySelectorAll('[data-cards]')) {
-  row.innerHTML = row.dataset.cards === 'other'
-    ? projectCard('mustang-media-fest', projects['mustang-media-fest']) + projectCard('photography', {
+  const group = row.dataset.cards;
+  row.innerHTML = group === 'other'
+    ? projectCard('photography', {
       name: 'Photography', category: 'Visual Storytelling', summary: 'Graduation portraits and architectural details from Spain.',
     })
-    : clientSlugs.map(slug => projectCard(slug, projects[slug])).join('');
+    : (group === 'featured' ? featuredSlugs : clientSlugs)
+      .map(slug => projectCard(slug, projects[slug], group === 'featured')).join('');
 }
 
 const casePage = document.querySelector('#case');
@@ -206,10 +209,13 @@ function renderCase(project) {
   const belongsToHighlight = url => project.highlight && (!project.highlightPosts || project.highlightPosts.includes(url));
   const fields = [
     ['Project snapshot', 'snapshot'], ['Objective', 'objective'], ['Audience', 'audience'],
-    ['My role', 'role'], ['Approach', 'approach'], ['Results', 'outcome'], ['Reflection', 'reflection'],
+    ['My role', 'role'], ['Approach', 'approach'],
   ];
-  const details = fields.filter(([, key]) => project[key]).map(([title, key]) =>
-    '<div class="case-detail"><h3>' + title + '</h3><p>' + project[key] + '</p></div>').join('');
+  const caseDetails = entries => {
+    const content = entries.filter(([, key]) => project[key]).map(([title, key]) =>
+      '<div class="case-detail"><h2>' + title + '</h2><p>' + project[key] + '</p></div>').join('');
+    return content ? '<div class="case-details">' + content + '</div>' : '';
+  };
   const samples = project.samples.map(([name, summary, url, still, slides]) => {
     const caption = summary ? summary.split('\n').map(paragraph => '<p>' + paragraph + '</p>').join('') : '';
     if (slides) {
@@ -234,33 +240,40 @@ function renderCase(project) {
       const preview = still ? '<img class="post-preview" src="' + still + '" alt="" loading="lazy">' : '';
       return instagramCard(project.instagramAccount, name, url, caption, preview);
     }
-    if (isInstagram || isDrive) {
-      const source = isInstagram ? url + 'embed/' : url.replace(/\/view$/, '/preview');
-      const label = isInstagram ? 'Open on Instagram' : 'Watch on Google Drive';
+    if (isInstagram) {
+      const source = url + 'embed/';
       const heading = isSocialKlub || belongsToHighlight(url) ? 'h4' : 'h3';
       return '<article class="sample sample-embed"><' + heading + '>' + name + '</' + heading + '>' +
         (summary ? '<p>' + summary + '</p>' : '') + '<iframe title="' + name + '" src="' + source + '" loading="lazy" allowfullscreen></iframe>' +
-        '<a class="text-link" href="' + url + '" target="_blank" rel="noopener">' + label + '</a></article>';
+        '<a class="text-link" href="' + url + '" target="_blank" rel="noopener">View Live Post</a></article>';
     }
     const image = still || (url ? project.image : '');
     const art = image ? '<img src="' + image + '" alt="' + (still ? 'Mustang Media Fest marketing team' : '') + '" loading="lazy"' + (still ? ' class="still"' : '') + '>' : '';
-    const body = art + '<h3>' + name + '</h3><p>' + summary + '</p>';
+    const heading = isSocialKlub ? 'h4' : 'h3';
+    const body = art + '<' + heading + '>' + name + '</' + heading + '><p>' + summary + '</p>';
     return '<article class="sample">' + (url
-      ? '<a class="sample-link" href="' + url + '" target="_blank" rel="noopener">' + body + '<span class="text-link">Watch the video</span></a>'
+      ? '<a class="sample-link" href="' + url + '" target="_blank" rel="noopener">' + body + '<span class="text-link">' +
+        (isDrive ? 'Watch on Google Drive' : 'Watch the video') + '</span></a>'
       : body) + '</article>';
   });
   const highlightSamples = samples.filter((_, index) => belongsToHighlight(project.samples[index][2]));
   const otherSamples = samples.filter(sample => !highlightSamples.includes(sample));
+  const moreSamples = (cards, label) => cards.length
+    ? '<details class="more-work"><summary>' + label + '</summary><div class="sample-grid">' + cards.join('') + '</div></details>'
+    : '';
+  const featuredSamples = project === projects.givva ? [otherSamples[0], otherSamples[1], otherSamples[4]] : otherSamples.slice(0, 3);
   const deliverables = isSocialKlub
     ? '<h3 class="deliverable-group">Videos</h3><div class="sample-grid">' + otherSamples[0] + '</div>' +
-      '<h3 class="deliverable-group">Instagram posts &amp; Stories</h3><div class="sample-grid">' + otherSamples.slice(1).join('') + '</div>'
-    : '<div class="sample-grid' + (project === projects.wiseacre ? ' wiseacre-videos' : '') + '">' + otherSamples.join('') + '</div>';
+      moreSamples(otherSamples.slice(1), 'More Instagram posts and Stories')
+    : '<div class="sample-grid' + (project === projects.wiseacre ? ' wiseacre-videos' : '') + '">' + featuredSamples.join('') + '</div>' +
+      moreSamples(otherSamples.filter(sample => !featuredSamples.includes(sample)), 'More deliverables');
   const highlightLink = project.highlight
     ? '<a class="button quiet" href="https://www.instagram.com/stories/highlights/' +
       project.highlight + '/" target="_blank" rel="noopener">View ' + project.name + ' Highlight</a>'
     : '';
   const highlights = highlightSamples.length
-    ? '<h3 class="deliverable-group">Instagram Highlights</h3><div class="sample-grid">' + highlightSamples.join('') + '</div>'
+    ? '<h3 class="deliverable-group">Instagram Highlights</h3><div class="sample-grid">' + highlightSamples.slice(0, 3).join('') + '</div>' +
+      moreSamples(highlightSamples.slice(3), 'More Instagram Highlights')
     : '';
   const otherDeliverables = otherSamples.length ? deliverables : '';
   const deliverablesSection = samples.length
@@ -268,8 +281,8 @@ function renderCase(project) {
     : '';
   casePage.innerHTML = '<a class="text-link" href="#featured-work">Back to Featured Work</a><div class="case-heading"><p class="kicker">' +
     project.category + '</p><h1>' + project.name + '</h1><p class="lede">' + project.summary +
-    '</p>' + highlightLink + '</div>' + (details ? '<div class="case-details">' + details + '</div>' : '') +
-    deliverablesSection;
+    '</p>' + highlightLink + '</div>' + caseDetails(fields) + deliverablesSection +
+    caseDetails([['Results', 'outcome'], ['Reflection', 'reflection']]);
 }
 
 const main = document.querySelector('main');

@@ -121,11 +121,16 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .case-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2rem; margin-block: 1.5rem; }
 .case-detail { border-top: 1px solid var(--line); padding: 1.15rem 0; }
 .case-detail p { margin-top: .5rem; }
+.case-detail h2 { font: 700 1.3rem/1.02 var(--sans); }
 .sample-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .sample-grid.wiseacre-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
 .photo-grid a { display: block; overflow: hidden; border-radius: .35rem; background: var(--wash); }
 .photo-grid img { aspect-ratio: 4 / 5; object-fit: cover; }
+.more-work { margin-top: 1rem; }
+.more-work summary { width: fit-content; color: var(--teal); font-weight: 700; cursor: pointer; }
+.more-work[open] > div { margin-top: 1rem; }
+.sample-link h4 { margin: 0; font-size: 1.15rem; }
 [data-page="photography"] > .button { margin-top: 2rem; }
 .wiseacre-videos .sample { padding: clamp(.5rem, 2vw, 1.3rem); }
 .sample img { aspect-ratio: 1.8; object-fit: contain; background: var(--wash); margin-bottom: 1rem; border-radius: .25rem; }
