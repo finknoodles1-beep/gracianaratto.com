@@ -179,10 +179,10 @@ function projectCard(slug, project, featured = false) {
     (slug === 'photography' ? 'View Photography' : featured ? 'View Case Study' : 'View Project') + '</span></div></a>';
 }
 
-const featuredSlugs = ['hayes-valley', 'givva', 'mustang-media-fest'];
+const featuredSlugs = ['hayes-valley', 'givva', 'social-klub', 'mustang-media-fest'];
 const wiseacreSlugs = ['mbs-salon', 'ap-luxe', 'belle-marin', 'wiseacre', 'pssg', 'moonstruck']
   .sort((first, second) => projects[second].samples.length - projects[first].samples.length);
-const cardGroups = { featured: featuredSlugs, wiseacre: wiseacreSlugs, clients: ['social-klub'] };
+const cardGroups = { featured: featuredSlugs, wiseacre: wiseacreSlugs };
 for (const row of document.querySelectorAll('[data-cards]')) {
   const group = row.dataset.cards;
   row.innerHTML = group === 'other'
