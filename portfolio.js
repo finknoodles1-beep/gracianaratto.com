@@ -73,7 +73,7 @@ const projects = {
   'social-klub': {
     name: 'The Social Klub', category: 'Short-form Video',
     highlight: '18034941434692676',
-    highlightPosts: [reel('DOMS2iTklSd'), instagramPost('DPfs1nLjmN-')],
+    highlightPosts: [reel('DOMS2iTklSd')],
     image: 'social.jpg', summary: 'Scripting, filming, and editing for a kids’ play space and its community.',
     snapshot: 'Social media management for The Social Klub, June–September 2025.',
     objective: 'Show how the play space works and what a visit can offer both kids and parents.',
@@ -92,6 +92,9 @@ const projects = {
       ['Dream theme party', 'An Instagram post about themed parties at the play space.', null, null, ['dream-theme-party', 5]],
       ['Why the name?', 'A three-slide Instagram Story.', null, null, ['why-the-name', 3]],
       ['Screen-free zone', 'A four-slide Instagram carousel.', null, null, ['screen-free-zone', 4]],
+      ['Social Klub carousel 1', '', instagramPost('DPF2oqeDjqT')],
+      ['Social Klub carousel 2', '', instagramPost('DO-Nu7hDqK4')],
+      ['Social Klub carousel 3', '', instagramPost('DOgy_yPAcmB')],
       ['Learning through play', 'An Instagram post about how children connect through play and shared activities.', instagramPost('DPfs1nLjmN-')],
     ],
   },
@@ -255,14 +258,18 @@ function renderCase(project) {
       : body) + '</article>';
   });
   const highlightSamples = samples.filter((_, index) => belongsToHighlight(project.samples[index][2]));
-  const otherSamples = samples.filter(sample => !highlightSamples.includes(sample));
+  const socialPosts = isSocialKlub
+    ? samples.filter((sample, index) => !highlightSamples.includes(sample) && project.samples[index][2]?.startsWith('https://www.instagram.com/'))
+    : [];
+  const otherSamples = samples.filter(sample => !highlightSamples.includes(sample) && !socialPosts.includes(sample));
   const moreSamples = (cards, label) => cards.length
     ? '<details class="more-work"><summary>' + label + '</summary><div class="sample-grid">' + cards.join('') + '</div></details>'
     : '';
   const featuredSamples = project === projects.givva ? [otherSamples[0], otherSamples[1], otherSamples[4]] : otherSamples.slice(0, 3);
   const deliverables = isSocialKlub
-    ? '<h3 class="deliverable-group">Videos</h3><div class="sample-grid">' + otherSamples[0] + '</div>' +
-      moreSamples(otherSamples.slice(1), 'More Instagram posts and Stories')
+    ? '<h3 class="deliverable-group">Long-form content</h3><div class="sample-grid">' + otherSamples[0] + '</div>' +
+      moreSamples(otherSamples.slice(1), 'More Instagram posts and Stories') +
+      '<h3 class="deliverable-group">Instagram Posts</h3><div class="sample-grid">' + socialPosts.join('') + '</div>'
     : '<div class="sample-grid' + (project === projects.wiseacre ? ' wiseacre-videos' : '') + '">' + featuredSamples.join('') + '</div>' +
       moreSamples(otherSamples.filter(sample => !featuredSamples.includes(sample)), 'More deliverables');
   const highlightLink = project.highlight
