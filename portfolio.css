@@ -138,6 +138,11 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .case-detail h2 { font: 700 1.3rem/1.02 var(--sans); }
 .sample-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .sample-grid.wiseacre-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 820px) {
+  .sample-grid.social-klub-highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .social-klub-highlights .sample { padding: .9rem; }
+  .social-klub-highlights iframe { height: 430px; }
+}
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
 .photo-grid a { display: block; overflow: hidden; border-radius: .35rem; background: var(--wash); }
 .photo-grid img { aspect-ratio: 4 / 5; object-fit: cover; }
