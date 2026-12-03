@@ -274,8 +274,7 @@ function renderCase(project) {
     : '';
   const highlightLimit = isSocialKlub ? highlightSamples.length : 3;
   const highlights = highlightSamples.length
-    ? '<h3 class="deliverable-group">Instagram Highlights</h3><div class="sample-grid' +
-      (isSocialKlub ? ' social-klub-highlights' : '') + '">' + highlightSamples.slice(0, highlightLimit).join('') + '</div>' +
+    ? '<h3 class="deliverable-group">Instagram Highlights</h3><div class="sample-grid">' + highlightSamples.slice(0, highlightLimit).join('') + '</div>' +
       moreSamples(highlightSamples.slice(highlightLimit), 'More Instagram Highlights')
     : '';
   const otherDeliverables = otherSamples.length ? deliverables : '';
