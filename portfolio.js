@@ -180,18 +180,16 @@ function projectCard(slug, project, featured = false) {
 }
 
 const featuredSlugs = ['hayes-valley', 'givva', 'mustang-media-fest'];
-const clientSlugs = [
-  ...['mbs-salon', 'ap-luxe', 'belle-marin', 'wiseacre', 'pssg', 'moonstruck']
-    .sort((first, second) => projects[second].samples.length - projects[first].samples.length),
-  'social-klub',
-];
+const wiseacreSlugs = ['mbs-salon', 'ap-luxe', 'belle-marin', 'wiseacre', 'pssg', 'moonstruck']
+  .sort((first, second) => projects[second].samples.length - projects[first].samples.length);
+const cardGroups = { featured: featuredSlugs, wiseacre: wiseacreSlugs, clients: ['social-klub'] };
 for (const row of document.querySelectorAll('[data-cards]')) {
   const group = row.dataset.cards;
   row.innerHTML = group === 'other'
     ? projectCard('photography', {
       name: 'Photography', category: 'Visual Storytelling', summary: 'Graduation portraits and architectural details from Spain.',
     })
-    : (group === 'featured' ? featuredSlugs : clientSlugs)
+    : cardGroups[group]
       .map(slug => projectCard(slug, projects[slug], group === 'featured')).join('');
 }
 
@@ -280,7 +278,8 @@ function renderCase(project) {
     ? '<h2 class="subhead">Deliverables</h2>' + (isSocialKlub ? highlights + otherDeliverables : otherDeliverables + highlights)
     : '';
   casePage.innerHTML = '<a class="text-link" href="#featured-work">Back to Featured Work</a><div class="case-heading"><p class="kicker">' +
-    project.category + '</p><h1>' + project.name + '</h1><p class="lede">' + project.summary +
+    project.category + (wiseacreSlugs.some(slug => projects[slug] === project) ? ' · Through Wiseacre Marketing' : '') +
+    '</p><h1>' + project.name + '</h1><p class="lede">' + project.summary +
     '</p>' + highlightLink + '</div>' + caseDetails(fields) + deliverablesSection +
     caseDetails([['Results', 'outcome'], ['Reflection', 'reflection']]);
 }
